@@ -1,0 +1,11 @@
+HOW TO PUT THIS ON A WEBSITE
+============================
+1. Upload ALL files and folders of this package to one folder on the web server, keeping the structure
+   (index.html must stay next to the .js file and the asset folders). Any subfolder works, e.g. /vr-lab/.
+2. Open the folder address in Chrome, Edge, Firefox or Safari. Nothing to install or build.
+3. HTTPS: needed for the VR button (Quest headset). The desktop versions also work on plain http.
+4. Double-clicking index.html on your own computer does NOT work (browsers block 3D files from file://).
+   To try it locally: Mac - double-click start_local_mac.command; Windows - double-click start_local_windows.bat
+   (both need Python 3), then open http://localhost:8000
+5. Server settings (only if something stays on "Loading..."): .js must be sent as text/javascript;
+   on IIS add MIME types .glb = model/gltf-binary and .webmanifest = application/manifest+json.

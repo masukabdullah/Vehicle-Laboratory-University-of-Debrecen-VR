@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle Laboratory, University of Debrecen - ArduDrone QUAD VR</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0f141c; font-family: 'Segoe UI', Arial, sans-serif; }
+  #hud { position: fixed; left: 12px; top: 12px; color: #e5e7eb; background: rgba(12,18,28,.78); padding: 10px 14px; border-radius: 10px; font-size: 14px; line-height: 1.5; z-index: 5; min-width: 360px; }
+  #hud .warn { color: #fca5a5; }
+  #bar { position: fixed; right: 12px; top: 12px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 60vw; z-index: 5; }
+  #bar button, #bar a { font: 600 13px 'Segoe UI', Arial; background: #1f2937; color: #e5e7eb; border: 1px solid #374151; border-radius: 8px; padding: 7px 11px; cursor: pointer; text-decoration: none; }
+  #bar button:hover, #bar a:hover { background: #334155; }
+  #help { position: fixed; left: 12px; bottom: 12px; color: #d1d5db; background: rgba(12,18,28,.82); padding: 10px 14px; border-radius: 10px; font-size: 13px; line-height: 1.55; z-index: 5; max-width: 560px; }
+  #help.hide { display: none; }
+  #help b { color: #7dd3fc; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; background: #0f141c; z-index: 20; }
+</style>
+</head>
+<body>
+<div id="loading">Loading the Vehicle Research Center and the ArduDrone QUAD...</div>
+<div id="hud"></div>
+<div id="bar">
+  <button onclick="__out.quad.arm(0)">Arm / disarm</button>
+  <button onclick="dispatchEvent(new KeyboardEvent('keydown',{code:'KeyM'}))">Mode</button>
+  <button onclick="__out.cycleCam()">View</button>
+  <button onclick="__out.startAuto()">AUTO lap (SITL path)</button>
+  <button onclick="__out.toggleGhost()">SITL replay</button>
+  <button onclick="__out.resetDrone()">Reset to pad</button>
+  <button onclick="dispatchEvent(new KeyboardEvent('keydown',{code:'KeyL'}))">Download flight log</button>
+
+</div>
+<div id="help">
+  <b>Keyboard</b>: Space arm/disarm, W/S throttle (climb rate in ALT_HOLD), A/D yaw, arrow keys pitch/roll, M flight mode, C view, P AUTO lap, G SITL replay, R reset, L download log, H hide help.<br>
+  <b>VR (Quest, mode 2)</b>: left stick throttle + yaw, right stick pitch + roll, A arm, B mode, X view (pilot / chase / roof / ...), Y reset, right trigger AUTO lap, left trigger SITL replay. Telemetry is on your left wrist.<br>
+  <b>Gamepad / RC in USB joystick mode</b>: mode 2 sticks, button 1 arms.<br>
+  <b>Live twin</b>: add <code>?ws=ws://localhost:8765</code> and run <code>tools/mav_ws_bridge.py</code> next to SITL or the real drone.
+</div>
+<script type="module" src="outdoor.js"></script>
+</body>
+</html>
